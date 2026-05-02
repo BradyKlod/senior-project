@@ -1,0 +1,69 @@
+{% extends "header.html" %}
+
+{% block content %}
+
+<h1>
+    Match vs {{ match.opponent }}
+</h1>
+
+<p>
+    Date: {{ match.match_date }} <br>
+    Final Score: {{ match.team_score }} - {{ match.opponent_score }}
+</p>
+
+<p>
+    Result:
+    {% if match.team_win %}
+        <strong style="color:green;">Win</strong>
+    {% else %}
+        <strong style="color:red;">Loss</strong>
+    {% endif %}
+</p>
+
+<hr>
+
+<h2>Games in this Match</h2>
+
+{% if games %}
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Game #</th>
+                <th>Result</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for game in games %}
+                <tr>
+                    <td>
+                        <a href="{% url 'valorant-game-stats' game.id %}">
+                            Game {{ forloop.counter }}
+                        </a>
+                    </td>
+
+                    <td>
+                        {% if game.team_win %}
+                            Win
+                        {% else %}
+                            Loss
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if game.notes %}
+                            {{ game.notes }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No games were recorded for this match.</p>
+{% endif %}
+
+{% endblock %}

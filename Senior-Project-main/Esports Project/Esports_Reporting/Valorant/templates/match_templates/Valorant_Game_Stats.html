@@ -1,0 +1,58 @@
+{% extends "header.html" %}
+
+{% block content %}
+
+<h1>Valorant Game Statistics</h1>
+
+<h3>
+    Map: {{ game.map_name }} - {{ game.match_id.opponent }}
+</h3>
+
+<p>
+    Match Date: {{ game.match_id.match_date }}
+</p>
+
+<p>
+    Final Score: {{ game.team_score }} - {{ game.opponent_score }}
+</p>
+
+<hr>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Player</th>
+            <th>Agent</th>
+            <th>Kills</th>
+            <th>Deaths</th>
+            <th>Assists</th>
+            <th>ACS</th>
+            <th>Econ Rating</th>
+            <th>First Bloods</th>
+            <th>Plants</th>
+            <th>Defuses</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for stat in stats %}
+        <tr>
+            <td>{{ stat.player_id.username }}</td>
+            <td>{{ stat.agent }}</td>
+            <td>{{ stat.kills }}</td>
+            <td>{{ stat.deaths }}</td>
+            <td>{{ stat.assists }}</td>
+            <td>{{ stat.avg_combat_score }}</td>
+            <td>{{ stat.econ_rating }}</td>
+            <td>{{ stat.first_bloods }}</td>
+            <td>{{ stat.plants }}</td>
+            <td>{{ stat.defuses }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="10">No stats available for this game.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

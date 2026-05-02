@@ -1,0 +1,24 @@
+{% extends "header.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Valorant Map</title>
+</head>
+<body>
+    <h1>Add New Valorant Map</h1>
+    <form method="POST" enctype = "multipart/form-data">
+        {% csrf_token %}
+        <label for="id_map_name">Map Name:</label>
+        <input type="text" name="map_name" id="id_map_name" required>
+        <br>
+            {{ form.map_image.label_tag }}
+            {{ form.map_image }}
+        <br>
+        <button type="submit">Add Map</button>
+    </form>
+    <a href="/Valorant/rosters/">Back to Rosters</a>
+</body>
+</html>
+{% endblock %}

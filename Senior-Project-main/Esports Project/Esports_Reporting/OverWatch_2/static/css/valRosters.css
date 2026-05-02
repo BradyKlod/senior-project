@@ -1,0 +1,158 @@
+/* ==========================
+   Buttons
+   ========================== */
+form .delete-button {
+    background-color: #d9534f; 
+    color: white; 
+    padding: 4px 10px;
+    font-size: 12px; 
+    border: none; 
+    border-radius: 0px; 
+    cursor: pointer; 
+    transition: background-color 0.3s; 
+    margin-left: 10px;
+}
+
+form .delete-button:hover {
+    background-color: #c9302c; 
+}
+
+.add-button {
+    background-color: #5cb85c; /* Green background color */
+    color: white;
+    padding: 4px 10px;
+    font-size: 12px;
+    border: none;
+    border-radius: 0px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-left: 0px;
+}
+  
+.add-button:hover {
+    background-color: #4cae4c; /* Darker shade of green on hover */
+}
+  
+.add-delete-buttons {
+    display: flex;
+    padding-bottom: 10px;
+}
+
+/* ==========================
+   Layout for teams and players
+   ========================== */
+.teams {
+    display: flex;
+}
+
+.player {
+    display: flex; /* Enables Flexbox for each player */
+    align-items: center; /* Aligns items vertically in the center */
+    gap: 5px; /* Adds some space between the items */
+    padding-bottom: 10px;
+}
+
+.all-map-stats {
+    display: flex; 
+    flex-direction: row; 
+    justify-content: space-between;
+    align-items: top;
+    padding-left: 10px;
+    padding-right: 10px;
+    text-align: center;
+}
+
+/* ==========================
+   Headings
+   ========================== */
+/* Center the team name */
+h1 {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 2.5em;
+}
+
+.active-roster-wrapper h2 {
+    position: relative;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    text-align: center; /* centers text inside the heading */
+}
+
+/* ==========================
+   Vertical line for Active Roster
+   ========================== */
+.active-roster-wrapper {
+    width: 50%;
+    box-sizing: border-box;
+    padding: 0 20px;
+}
+
+.add-player-wrapper form {
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     /* Centers vertically */
+}
+
+.active-roster-wrapper ul {
+    margin-top: 20px; /* add space between button and player list */
+}
+
+/* ===== Active Roster: Player Row with Delete Button ===== */
+
+.player-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+/* Each player row stretches across the left half */
+.player-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;             /* Remove centering */
+    padding: 8px 0;
+    border-top: 1px solid #c2bfbf;
+}
+
+/* Name spans left 70% (optional) */
+.player-name {
+    flex: 1 1 70%;
+    font-size: 1rem;
+}
+
+/* Delete form container */
+.delete-player-form {
+    display: flex;
+    justify-content: flex-end;
+    flex: 1 1 30%;
+    margin-right: 10px; /* shift the button 5px right */
+}
+
+
+/* Delete button */
+.delete-button {
+    background-color: #d9534f;
+    color: white;
+    padding: 6px 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+} 
+
+.delete-button:hover {
+    background-color: #c9302c;
+}
+
+hr {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.rosters-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}

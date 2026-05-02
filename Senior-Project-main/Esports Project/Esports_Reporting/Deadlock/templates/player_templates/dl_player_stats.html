@@ -1,0 +1,82 @@
+{% extends "header.html" %}
+{% block content %}
+{% load static %}
+
+<h1>{{ player.username }} — Player Stats</h1>
+<p>
+    {{ player.first_name }} {{ player.last_name }} |
+    Team: {{ player.team_id.name }}
+</p>
+
+<hr>
+
+<h2>Overall Performance</h2>
+
+<ul>
+    <li><strong>Games Played:</strong> {{ overall.games_played }}</li>
+    <li><strong>Win Rate:</strong> {{ winrate }}%</li>
+    <li><strong>K/D Ratio:</strong> {{ kd_ratio }}</li>
+    <li>
+        <strong>Total K / D / A:</strong>
+        {{ overall.total_kills }} /
+        {{ overall.total_deaths }} /
+        {{ overall.total_assists }}
+    </li>
+    <li>
+        <strong>Total Souls:</strong> {{ overall.total_souls }}
+    </li>
+    <li>
+        <strong>Total Player Damage:</strong> {{ overall.total_player_damage }}
+    </li>
+    <li>
+        <strong>Total Objective Damage:</strong> {{ overall.total_obj_damage }}
+    </li>
+    <li>
+        <strong>Total Healing:</strong> {{ overall.total_healing }}
+    </li>
+</ul>
+
+<hr>
+
+<h2>Hero Performance</h2>
+
+{% if hero_stats %}
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Hero</th>
+            <th>Games</th>
+            <th>Win Rate</th>
+            <th>Kills</th>
+            <th>Deaths</th>
+            <th>Assists</th>
+            <th>K/D Ratio</th>
+            <th>Souls</th>
+            <th>Player Damage</th>
+            <th>Objective Damage</th>
+            <th>Healing</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for hero in hero_stats %}
+        <tr>
+            <td>{{ hero.hero }}</td>
+            <td>{{ hero.games_played }}</td>
+            <td>{{ hero.winrate }}%</td>
+            <td>{{ hero.total_kills }}</td>
+            <td>{{ hero.total_deaths }}</td>
+            <td>{{ hero.total_assists }}</td>
+            <td>{{ hero.kd_ratio }}</td>
+            <td>{{ hero.total_souls }}</td>
+            <td>{{ hero.total_player_damage }}</td>
+            <td>{{ hero.total_obj_damage }}</td>
+            <td>{{ hero.total_healing }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hero data available.</p>
+{% endif %}
+
+{% endblock %}

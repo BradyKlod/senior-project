@@ -1,0 +1,25 @@
+{% extends "header.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Deadlock Hero</title>
+</head>
+<body>
+    <h1>Add New Deadlock Hero</h1>
+    <form method="POST" enctype = "multipart/form-data">
+        {% csrf_token %}
+        <label for="id_hero_name">Hero Name:</label>
+        <input type="text" name="hero_name" id="id_hero_name" required>
+        <br>
+        <br>
+        {{ form.hero_image.label_tag }}
+        {{ form.hero_image }}
+        <br>
+        <button type="submit">Add Hero</button>
+    </form>
+    <a href="/Deadlock/rosters/">Back to Rosters</a>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "header.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Valorant Agent</title>
+</head>
+<body>
+    <h1>Add New Valorant Agent</h1>
+    <form method="POST" enctype = "multipart/form-data">
+        {% csrf_token %}
+        <label for="id_agent_name">Agent Name:</label>
+        <input type="text" name="agent_name" id="id_agent_name" required>
+        <br>
+        
+        <label for="id_agent_role">Role:</label>
+        <select name="agent_role" id="id_agent_role">
+            <option value="Duelist">Duelist</option>
+            <option value="Initiator">Initiator</option>
+            <option value="Controller">Controller</option>
+            <option value="Sentinel">Sentinel</option>
+        </select>
+        <br>
+        {{ form.agent_image.label_tag }}
+        {{ form.agent_image }}
+        <br>
+        <button type="submit">Add Agent</button>
+    </form>
+    <a href="/Valorant/rosters/">Back to Rosters</a>
+</body>
+</html>
+{% endblock %}

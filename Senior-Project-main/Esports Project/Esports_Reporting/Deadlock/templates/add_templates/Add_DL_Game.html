@@ -1,0 +1,110 @@
+{% extends "header.html" %}
+
+{% block content %}
+
+<h1>Add Map for {{ match.opponent }}</h1>
+<h3>Map {{ current_map }} of {{ total_maps }}</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <!-- ===== MAP INFO ===== -->
+    <fieldset>
+        <legend>Map Info</legend>
+
+        <div>
+            {{ game_form.team_win.label_tag }} {{ game_form.team_win }}
+        </div>
+
+        <div style="margin-top: 8px;">
+            {{ game_form.notes.label_tag }}<br>
+            {{ game_form.notes }}
+        </div>
+    </fieldset>
+
+    <!-- ===== PLAYER STATS TABLE ===== -->
+    <table class="dl-scoreboard">
+        <thead>
+            <tr>
+                <th>Player</th>
+                <th>SOULS</th>
+                <th>K</th>
+                <th>D</th>
+                <th>A</th>
+                <th>PLYR DMG</th>
+                <th>OBJ DMG</th>
+                <th>HEALING</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ player_formset.management_form }}
+
+            {% for form in player_formset %}
+            <tr>
+                <td>
+                    {{ form.player_id }}<br>
+                    {{ form.hero }}
+                </td>
+                <td>{{ form.souls }}</td>
+                <td>{{ form.kills }}</td>
+                <td>{{ form.deaths }}</td>
+                <td>{{ form.assists }}</td>
+                <td>{{ form.player_damage }}</td>
+                <td>{{ form.obj_damage }}</td>
+                <td>{{ form.healing }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <button type="submit" class="submit-btn">Save Map & Stats</button>
+</form>
+
+<!-- ===== CSS for Deadlock style table ===== -->
+<style>
+.dl-scoreboard {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Arial", sans-serif;
+    font-size: 13px;
+    table-layout: fixed;
+}
+
+.dl-scoreboard th, .dl-scoreboard td {
+    padding: 4px 6px;
+    text-align: center;
+    border-bottom: 1px solid #444;
+    vertical-align: middle;
+}
+
+.dl-scoreboard th:first-child, .dl-scoreboard td:first-child {
+    text-align: left;
+    width: 200px;
+}
+
+.dl-scoreboard td input, .dl-scoreboard td select {
+    width: 100%;
+    height: 26px;
+    font-size: 13px;
+    box-sizing: border-box;
+    padding: 2px;
+    text-align: center;
+}
+
+.submit-btn {
+    margin-top: 12px;
+    padding: 6px 12px;
+    font-size: 13px;
+    background-color: #3cff9a;
+    border: none;
+    color: #000;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.submit-btn:hover {
+    background-color: #32cc85;
+}
+</style>
+
+{% endblock %}

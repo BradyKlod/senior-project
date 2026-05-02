@@ -1,0 +1,68 @@
+{% extends "header.html" %}
+{% block content %}
+{%load static%}
+
+<h1>{{ player.username }} — Player Stats</h1>
+<p>
+    {{ player.first_name }} {{ player.last_name }} |
+    Role: {{ player.role }}
+</p>
+
+<hr>
+
+<h2>Overall Performance</h2>
+
+<ul>
+    <li><strong>Games Played:</strong> {{ overall.games_played }}</li>
+    <li><strong>Win Rate:</strong> {{ winrate }}%</li>
+    <li><strong>K/D Ratio:</strong> {{ kd_ratio }}</li>
+    <li>
+        <strong>Total K / D / A:</strong>
+        {{ overall.total_kills }} /
+        {{ overall.total_deaths }} /
+        {{ overall.total_assists }}
+    </li>
+    <li>
+        <strong>Average ACS:</strong>
+        {{ overall.avg_acs|floatformat:1 }}
+    </li>
+</ul>
+
+<hr>
+
+<h2>Agent Performance</h2>
+
+{% if agent_stats %}
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Agent</th>
+            <th>Games</th>
+            <th>Win Rate</th>
+            <th>Kills</th>
+            <th>Deaths</th>
+            <th>Assists</th>
+            <th>KD</th>
+            <th>Avg ACS</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for agent in agent_stats %}
+        <tr>
+            <td>{{ agent.agent }}</td>
+            <td>{{ agent.games_played }}</td>
+            <td>{{ agent.winrate }}%</td>
+            <td>{{ agent.total_kills }}</td>
+            <td>{{ agent.total_deaths }}</td>
+            <td>{{ agent.total_assists }}</td>
+            <td>{{ agent.kd_ratio }}</td>
+            <td>{{ agent.avg_acs|floatformat:1 }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No agent data available.</p>
+{% endif %}
+
+{% endblock %}

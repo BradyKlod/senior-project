@@ -1,0 +1,76 @@
+{% extends "header.html" %}
+
+{% block content %}
+<h1>{{ team.name }} - Match History</h1>
+
+{% if matches %}
+<table border="1" cellspacing="0" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Opponent</th>
+            <th>Result</th>
+            <th>Score</th>
+            <th>Games</th>
+            <th>Action</th> <!-- New column for delete button -->
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in matches %}
+        <tr>
+            <td>
+                {% if m.games %}
+                    <a href="{% url 'valorant-game-stats' m.games.0.game.id %}">
+                        {{ m.match.match_date|date:"M d, Y" }}
+                    </a>
+                {% else %}
+                    {{ m.match.match_date|date:"M d, Y" }}
+                {% endif %}
+            </td>
+            <td>{{ m.opponent }}</td>
+            <td>
+                {% if m.result == 'win' %}✅ Win
+                {% elif m.result == 'loss' %}❌ Loss
+                {% else %}⚪ Draw
+                {% endif %}
+            </td>
+            <td>{{ m.team_score }} - {{ m.opponent_score }}</td>
+            <td>
+                <ul>
+                    {% for g in m.games %}
+                    <li>
+                        <strong>Map:</strong> {{ g.game.map_name }} 
+                        {% if g.game.notes %} - Notes: {{ g.game.notes }}{% endif %}
+                        <ul>
+                            {% for p in g.players %}
+                            <li>
+                                {{ p.player.username }} ({{ p.team_side }})
+                                {% if p.stats %}
+                                    - K/D/A: {{ p.stats.kills }}/{{ p.stats.deaths }}/{{ p.stats.assists }}
+                                    - ACS: {{ p.stats.avg_combat_score }}
+                                {% else %}
+                                    - Stats: N/A
+                                {% endif %}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </td>
+            <td>
+                <form action="{% url 'delete-val-match' m.match.id %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" onclick="return confirm('Are you sure you want to delete this match?');">
+                        🗑️ Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No match history available for this team.</p>
+{% endif %}
+{% endblock %}

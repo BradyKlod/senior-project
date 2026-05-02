@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Match Stats</title>
+    <style>
+        body {
+            background: #0f1923;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .scoreboard {
+            width: 90%;
+            margin: 40px auto;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .scoreboard thead {
+            background: #1f2a38;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .scoreboard th, .scoreboard td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        .scoreboard th:first-child,
+        .scoreboard td:first-child {
+            text-align: left;
+        }
+
+        .team-row {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+        }
+
+        .team-row:nth-child(even) {
+            background: linear-gradient(to right, #162a4d, #1e3c72);
+        }
+
+        .player-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .agent-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .kda {
+            letter-spacing: 2px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #00ffcc;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .title {
+            margin-top: 20px;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="title">
+        {{ game.match_id.team_id.name }} vs {{ game.match_id.opponent }}  
+        <br>
+        Map: {{ game.map_name }}
+    </div>
+
+    <table class="scoreboard">
+        <thead>
+            <tr>
+                <th>Player</th>
+                <th>Avg Combat Score</th>
+                <th>K</th>
+                <th>D</th>
+                <th>A</th>
+                <th>Econ Rating</th>
+                <th>First Bloods</th>
+                <th>Plants</th>
+                <th>Defuses</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for stat in stats %}
+            <tr class="team-row">
+                <td>
+                    <div class="player-name">
+                        {% if stat.agent %}
+                            <!-- If you later map agent string to image -->
+                            <img src="/media/images/{{ stat.agent }}.png" class="agent-icon">
+                        {% endif %}
+                        {{ stat.player_id.username }}
+                    </div>
+                </td>
+
+                <td class="highlight">{{ stat.avg_combat_score }}</td>
+                <td>{{ stat.kills }}</td>
+                <td>{{ stat.deaths }}</td>
+                <td>{{ stat.assists }}</td>
+                <td>{{ stat.econ_rating }}</td>
+                <td>{{ stat.first_bloods }}</td>
+                <td>{{ stat.plants }}</td>
+                <td>{{ stat.defuses }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9">No stats available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

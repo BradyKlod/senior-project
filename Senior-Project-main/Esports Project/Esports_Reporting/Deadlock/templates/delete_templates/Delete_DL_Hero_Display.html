@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+{% extends "header.html" %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/delete.css' %}">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Hero</title>
+</head>
+
+<h1>Delete Hero</h1>
+{% if DeadlockHeroes %}
+    <ul>
+		{% for hero in DeadlockHeroes %}
+			<li>
+				<div class="agents">
+					<img
+						class = "agent-image"
+						src = "{{ hero.hero_image.url }}"
+					/>
+					<span class="agent-name">{{ hero.hero_name }}</span>
+					<form method="POST"
+						action="{% url 'delete-dl-hero' hero.id %}"
+						class="delete-form">
+						{% csrf_token %}
+						<button type="submit" class="delete-button">Delete Hero</button>
+					</form>
+				</div>
+			</li>
+		{%endfor%}
+	</ul>
+{% else %}
+    <p>There are no heroes to delete</p>
+{% endif %}
+<a href="/Deadlock/rosters/">Back to Deadlock Teams</a>
+</html>
+{% endblock %}

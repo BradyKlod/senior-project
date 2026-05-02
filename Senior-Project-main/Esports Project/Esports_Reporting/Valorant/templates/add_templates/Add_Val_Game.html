@@ -1,0 +1,152 @@
+{% extends "header.html" %}
+
+{% block content %}
+
+<h1>Add Map for {{ match.opponent }}</h1>
+
+<h2>
+    Map {{ current_map }} of {{ total_maps }}
+</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <!-- Map info -->
+ <fieldset>
+    <legend>Map Info</legend>
+
+    <!-- Hidden match_id -->
+    {{ game_form.match_id.as_hidden }}
+
+    <!-- Other fields on the same line or grouped -->
+    <div>
+        {{ game_form.map_name.label_tag }} {{ game_form.map_name }}
+        {{ game_form.team_score.label_tag }} {{ game_form.team_score }}
+        {{ game_form.opponent_score.label_tag }} {{ game_form.opponent_score }}
+        {{ game_form.team_win.label_tag }} {{ game_form.team_win }}
+    </div>
+
+    <!-- Notes field on a new line -->
+    <div style="margin-top: 8px;">
+        {{ game_form.notes.label_tag }}<br>
+        {{ game_form.notes }}
+    </div>
+</fieldset>
+
+
+    <!-- Player Stats Table -->
+    <table class="scoreboard">
+        <thead>
+            <tr>
+                <th>Player</th>
+                <th>Agent</th>
+                <th>ACS</th>
+                <th>K</th>
+                <th>D</th>
+                <th>A</th>
+                <th>Econ</th>
+                <th>FB</th>
+                <th>Plants</th>
+                <th>Defuses</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ player_formset.management_form }}
+            {% for form in player_formset %}
+            <tr class="team-row">
+                <td><div class="player-select">{{ form.player_id }}</div></td>
+                <td><div class="agent-select">{{ form.agent }}</div></td>
+                <td><div>{{ form.avg_combat_score }}</div></td>
+                <td><div>{{ form.kills }}</div></td>
+                <td><div>{{ form.deaths }}</div></td>
+                <td><div>{{ form.assists }}</div></td>
+                <td><div>{{ form.econ_rating }}</div></td>
+                <td><div>{{ form.first_bloods }}</div></td>
+                <td><div>{{ form.plants }}</div></td>
+                <td><div>{{ form.defuses }}</div></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <button type="submit" class="submit-btn">Save Map & Stats</button>
+</form>
+
+<!-- ======================== -->
+<!-- CSS for compact, aligned scoreboard -->
+<!-- ======================== -->
+<style>
+.scoreboard {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    table-layout: fixed; /* ensures fixed column widths */
+}
+
+.scoreboard th,
+.scoreboard td {
+    padding: 3px 5px;
+    text-align: center;
+    border-bottom: 1px solid #3a3d4d;
+    vertical-align: middle;
+}
+
+.scoreboard th:first-child,
+.scoreboard td:first-child { text-align: left; }
+
+/* Column widths */
+.scoreboard th:nth-child(1), .scoreboard td:nth-child(1) { width: 130px; } /* Player */
+.scoreboard th:nth-child(2), .scoreboard td:nth-child(2) { width: 120px; } /* Agent */
+.scoreboard th:nth-child(3), .scoreboard td:nth-child(3) { width: 50px; }  /* ACS */
+.scoreboard th:nth-child(4), .scoreboard td:nth-child(4) { width: 40px; }  /* K */
+.scoreboard th:nth-child(5), .scoreboard td:nth-child(5) { width: 40px; }  /* D */
+.scoreboard th:nth-child(6), .scoreboard td:nth-child(6) { width: 40px; }  /* A */
+.scoreboard th:nth-child(7), .scoreboard td:nth-child(7) { width: 50px; }  /* Econ */
+.scoreboard th:nth-child(8), .scoreboard td:nth-child(8) { width: 40px; }  /* FB */
+.scoreboard th:nth-child(9), .scoreboard td:nth-child(9) { width: 50px; }  /* Plants */
+.scoreboard th:nth-child(10), .scoreboard td:nth-child(10) { width: 50px; } /* Defuses */
+
+/* Make inputs/selects fill the column */
+.scoreboard td input,
+.scoreboard td select {
+    width: 100%;
+    height: 26px;
+    font-size: 13px;
+    box-sizing: border-box;
+    padding: 2px;
+    text-align: center;
+}
+
+.player-select select,
+.agent-select select {
+    width: 100%;
+    height: 26px;
+}
+
+.team-row {
+    background: #2e5f5b;
+    color: #fff;
+}
+
+.team-row:nth-child(even) {
+    background: #2a5652;
+}
+
+button.submit-btn {
+    margin-top: 15px;
+    padding: 6px 12px;
+    font-size: 13px;
+    background-color: #3cff9a;
+    border: none;
+    color: #000;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button.submit-btn:hover {
+    background-color: #32cc85;
+}
+</style>
+
+{% endblock %}

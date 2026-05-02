@@ -1,0 +1,38 @@
+{% extends "header.html" %}
+{% block content %}
+<!DOCTYPE html>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/delete.css' %}">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Valorant Map</title>
+</head>
+
+<h1>Delete Valorant Map</h1>
+{% if ValorantMaps %}
+    <ul>
+		{% for map in ValorantMaps %}
+			<li>
+				<div class="maps">
+					<img
+						class = "map-image"
+						src = "{{ map.map_image.url }}"
+					/>
+					<span class="map-name">{{ map.map_name }}</span>
+					<form method="POST"
+						action="{% url 'delete-val-map' map.id %}"
+						class="delete-form">
+						{% csrf_token %}
+						<button type="submit" class="delete-button">Delete Map</button>
+					</form>
+				</div>
+			</li>
+		{%endfor%}
+	</ul>
+{% else %}
+    <p>There are no maps to delete</p>
+{% endif %}
+<a href="/Valorant/rosters/">Back to Valorant Teams</a>
+</html>
+{% endblock %}

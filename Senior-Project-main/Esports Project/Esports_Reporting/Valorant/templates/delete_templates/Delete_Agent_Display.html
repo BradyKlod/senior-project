@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+{% extends "header.html" %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/delete.css' %}">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Agent</title>
+</head>
+
+<h1>Delete Agent</h1>
+{% if ValorantAgents %}
+    <ul>
+		{% for agent in ValorantAgents %}
+			<li>
+				<div class="agents">
+					<img
+						class = "agent-image"
+						src = "{{ agent.agent_image.url }}"
+					/>
+					<span class="agent-name">{{ agent.agent_name }}</span>
+					<form method="POST"
+						action="{% url 'delete-val-agent' agent.id %}"
+						class="delete-form">
+						{% csrf_token %}
+						<button type="submit" class="delete-button">Delete Agent</button>
+					</form>
+				</div>
+			</li>
+		{%endfor%}
+	</ul>
+{% else %}
+    <p>There are no agents to delete</p>
+{% endif %}
+<a href="/Valorant/rosters/">Back to Valorant Teams</a>
+</html>
+{% endblock %}

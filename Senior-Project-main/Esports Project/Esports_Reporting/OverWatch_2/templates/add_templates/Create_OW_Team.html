@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add OW Team</title>
+</head>
+<body class='popup'>
+    <h1>Add an Overwatch Team</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Team</button>
+    </form>
+    <a href="/Overwatch/rosters/">Back to Overwatch Teams</a>
+</body>
+</html>
